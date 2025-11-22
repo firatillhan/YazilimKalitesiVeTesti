@@ -6,31 +6,42 @@
 //
 
 import XCTest
-@testable import TestingTest
+@testable import TestingTest // Uygulama adınız "TestingTest" olduğu varsayıldı.
 
 final class TestingTestTests: XCTestCase {
-
-    override func setUpWithError() throws {
-        // Put setup code here. This method is called before the invocation of each test method in the class.
+    //birim testi. fonksiyon görevini yerine getiriyor mu getirmiyor mu
+    //XCTAssertEqual(result, 2)  bu fonksiyonun amacı result ile sayının eşit olup olmadığını kontrol eder. eşit çıkmazsa hata verir.
+    
+    let math = MathFunctions()
+    func testAddFunction() {
+        let result = math.add(sayi1: 3, sayi2: 4)
+        
+        XCTAssertEqual(result, 7)
     }
-
-    override func tearDownWithError() throws {
-        // Put teardown code here. This method is called after the invocation of each test method in the class.
+    
+    func testSubtractFunction() {
+        let result = math.subtract(sayi1: 5, sayi2: 2)
+        
+        XCTAssertEqual(result, 3)
     }
-
-    func testExample() throws {
-        // This is an example of a functional test case.
-        // Use XCTAssert and related functions to verify your tests produce the correct results.
-        // Any test you write for XCTest can be annotated as throws and async.
-        // Mark your test throws to produce an unexpected failure when your test encounters an uncaught error.
-        // Mark your test async to allow awaiting for asynchronous code to complete. Check the results with assertions afterwards.
+    
+    func testMultiplyFunction() {
+        let result = math.multiply(sayi1: 3, sayi2: 4)
+        
+        XCTAssertEqual(result, 12)
     }
-
-    func testPerformanceExample() throws {
-        // This is an example of a performance test case.
-        self.measure {
-            // Put the code you want to measure the time of here.
-        }
+    func testDivideFunction() {
+        let result = math.divide(sayi1: 12, sayi2: 4)
+           
+        XCTAssertEqual(result, 3)
     }
+    
+    
+    
 
+
+    
+    
+    
+    
 }

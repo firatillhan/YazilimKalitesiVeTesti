@@ -9,33 +9,55 @@ import XCTest
 
 final class TestingTestUITests: XCTestCase {
 
-    override func setUpWithError() throws {
-        // Put setup code here. This method is called before the invocation of each test method in the class.
 
-        // In UI tests it is usually best to stop immediately when a failure occurs.
-        continueAfterFailure = false
 
-        // In UI tests it’s important to set the initial state - such as interface orientation - required for your tests before they run. The setUp method is a good place to do this.
-    }
-
-    override func tearDownWithError() throws {
-        // Put teardown code here. This method is called after the invocation of each test method in the class.
-    }
-
-    @MainActor
-    func testExample() throws {
+    func testLoginButtonTrue() throws {
         // UI tests must launch the application that they test.
         let app = XCUIApplication()
         app.launch()
 
-        // Use XCTAssert and related functions to verify your tests produce the correct results.
+        app.activate()
+        let usernameText = app/*@START_MENU_TOKEN@*/.textFields["Username:"]/*[[".otherElements.textFields[\"Username:\"]",".textFields[\"Username:\"]"],[[[-1,1],[-1,0]]],[0]]@END_MENU_TOKEN@*/.firstMatch
+        usernameText.tap()
+        usernameText.typeText("firatilhan")
+        
+        let password = app/*@START_MENU_TOKEN@*/.textFields["Password"]/*[[".otherElements.textFields[\"Password\"]",".textFields[\"Password\"]"],[[[-1,1],[-1,0]]],[0]]@END_MENU_TOKEN@*/.firstMatch
+        password.tap()
+        password.typeText("123123")
+        let loginButton = app/*@START_MENU_TOKEN@*/.staticTexts["Log In"]/*[[".buttons",".staticTexts",".staticTexts[\"Log In\"]"],[[[-1,2],[-1,0,1]],[[-1,2],[-1,1]]],[0]]@END_MENU_TOKEN@*/.firstMatch
+        loginButton.tap()
+        
+
+        let yeniSayfaAcildiMi = app.windows.element(boundBy: 1)
+        yeniSayfaAcildiMi.tap()
+        
+        XCTAssertTrue(yeniSayfaAcildiMi.exists)
+        
+    }
+    
+    func testLoginButtonFalse() throws {
+        // UI tests must launch the application that they test.
+        let app = XCUIApplication()
+        app.launch()
+
+        app.activate()
+        let usernameText = app/*@START_MENU_TOKEN@*/.textFields["Username:"]/*[[".otherElements.textFields[\"Username:\"]",".textFields[\"Username:\"]"],[[[-1,1],[-1,0]]],[0]]@END_MENU_TOKEN@*/.firstMatch
+        usernameText.tap()
+        usernameText.typeText("firatilhan")
+        
+        let password = app/*@START_MENU_TOKEN@*/.textFields["Password"]/*[[".otherElements.textFields[\"Password\"]",".textFields[\"Password\"]"],[[[-1,1],[-1,0]]],[0]]@END_MENU_TOKEN@*/.firstMatch
+        password.tap()
+        password.typeText("123456")
+        let loginButton = app/*@START_MENU_TOKEN@*/.staticTexts["Log In"]/*[[".buttons",".staticTexts",".staticTexts[\"Log In\"]"],[[[-1,2],[-1,0,1]],[[-1,2],[-1,1]]],[0]]@END_MENU_TOKEN@*/.firstMatch
+        loginButton.tap()
+        
+
+        let yeniSayfaAcildiMi = app.windows.element(boundBy: 0)
+        yeniSayfaAcildiMi.tap()
+        
+        XCTAssertTrue(yeniSayfaAcildiMi.exists)
+         
     }
 
-    @MainActor
-    func testLaunchPerformance() throws {
-        // This measures how long it takes to launch your application.
-        measure(metrics: [XCTApplicationLaunchMetric()]) {
-            XCUIApplication().launch()
-        }
-    }
+
 }
