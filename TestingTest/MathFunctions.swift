@@ -9,19 +9,19 @@ import Foundation
 
 class MathFunctions {
     
-    
-    func add(sayi1: Int, sayi2: Int) -> Int {
+    func topla(sayi1: Int, sayi2: Int) -> Int {
         return sayi1 + sayi2
     }
-    func subtract(sayi1: Int, sayi2: Int) -> Int {
+    func cikar(sayi1: Int, sayi2: Int) -> Int {
         return sayi1 - sayi2
     }
-    func multiply(sayi1: Int, sayi2: Int) -> Int {
+    func carp(sayi1: Int, sayi2: Int) -> Int {
         return sayi1 * sayi2
     }
-    func divide(sayi1: Int, sayi2: Int) -> Int {
+    func bol(sayi1: Int, sayi2: Int) -> Int {
         return sayi1 / sayi2
     }
     
     
 }
+

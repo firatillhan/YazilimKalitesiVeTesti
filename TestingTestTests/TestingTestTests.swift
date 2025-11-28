@@ -6,42 +6,64 @@
 //
 
 import XCTest
-@testable import TestingTest // Uygulama adınız "TestingTest" olduğu varsayıldı.
+@testable import TestingTest
 
 final class TestingTestTests: XCTestCase {
-    //birim testi. fonksiyon görevini yerine getiriyor mu getirmiyor mu
-    //XCTAssertEqual(result, 2)  bu fonksiyonun amacı result ile sayının eşit olup olmadığını kontrol eder. eşit çıkmazsa hata verir.
     
     let math = MathFunctions()
+    
     func testAddFunction() {
-        let result = math.add(sayi1: 3, sayi2: 4)
+        let result = math.topla(sayi1: 3, sayi2: 4)
         
         XCTAssertEqual(result, 7)
     }
     
     func testSubtractFunction() {
-        let result = math.subtract(sayi1: 5, sayi2: 2)
+        let result = math.cikar(sayi1: 5, sayi2: 2)
         
         XCTAssertEqual(result, 3)
     }
     
     func testMultiplyFunction() {
-        let result = math.multiply(sayi1: 3, sayi2: 4)
+        let result = math.carp(sayi1: 3, sayi2: 4)
         
         XCTAssertEqual(result, 12)
     }
     func testDivideFunction() {
-        let result = math.divide(sayi1: 12, sayi2: 4)
+        let result = math.bol(sayi1: 12, sayi2: 4)
            
         XCTAssertEqual(result, 3)
+        XCTAssertGreaterThan(result, 0)
     }
     
     
-    
 
 
-    
-    
-    
-    
+
+
+
+
+    func testCategoryIntegration() {
+        let viewModel = CategoryViewModel()
+        let expectation = XCTestExpectation(description: "Categories loaded")
+        
+        viewModel.loadCategories {
+            expectation.fulfill()
+        }
+        
+        wait(for: [expectation], timeout: 5.0)
+        
+        // ASSERT bölümü
+        XCTAssertFalse(viewModel.categories.isEmpty, "Kategori listesi boş geldi!")
+
+        let first = viewModel.categories.first!
+        
+        // Beklenen JSON key'lerinin parse edildiğini doğrula:
+        XCTAssertNotNil(first.kategori_id)
+        XCTAssertNotNil(first.kategori_ad)
+        XCTAssertNotNil(first.kategori_resim)
+    }
+
+
+
 }
